@@ -1,4 +1,4 @@
-name: Build RCN Router Manager APK
+name: Build RCN Router Manager V2 APK
 
 on:
   push:
@@ -20,8 +20,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
+      - uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
@@ -30,15 +29,14 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract source
-        run: unzip -q RCN_Router_Manager_Android_Source.zip -d source
+        run: unzip -q RCN_Router_Manager_Web_V2.zip -d source
 
       - name: Build APK
         working-directory: source/RCN_Router_Manager_Android_Source
         run: gradle --no-daemon assembleDebug
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: RCN_Router_Manager_APK
+          name: RCN_Router_Manager_V2_APK
           path: source/RCN_Router_Manager_Android_Source/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
